@@ -2,6 +2,7 @@
 - name: Update Debian 13 hosts
   hosts: os_debian
   order: sorted
+  serial: 1
   become: true
   force_handlers: true
   tasks:
