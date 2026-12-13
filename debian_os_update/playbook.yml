@@ -6,23 +6,27 @@
   become: true
   force_handlers: true
   tasks:
-    - name: Update repositories and run a dist-upgrade
-      ansible.builtin.apt:
-        update_cache: true
-        upgrade: dist
+    - name: Debug tags
+      ansible.builtin.debug:
+        msg: "{{ proxmox_tags_parsed | default('UNDEFINED') }}"
 
-    - name: Check if a reboot is required
-      ansible.builtin.stat:
-        path: /var/run/reboot-required
-        get_checksum: false
-      register: reboot_required_file
-
-    - name: Reboot if allowed and required
-      ansible.builtin.reboot:
-      when:
-        - reboot_required_file.stat.exists
-        - "'auto-reboot' in (proxmox_tags_parsed | default([]))"
-
-    - name: Run autoremove
-      ansible.builtin.apt:
-        autoremove: true
+    # - name: Update repositories and run a dist-upgrade
+    #   ansible.builtin.apt:
+    #     update_cache: true
+    #     upgrade: dist
+    #
+    # - name: Check if a reboot is required
+    #   ansible.builtin.stat:
+    #     path: /var/run/reboot-required
+    #     get_checksum: false
+    #   register: reboot_required_file
+    #
+    # - name: Reboot if allowed and required
+    #   ansible.builtin.reboot:
+    #   when:
+    #     - reboot_required_file.stat.exists
+    #     - "'auto-reboot' in (proxmox_tags_parsed | default([]))"
+    #
+    # - name: Run autoremove
+    #   ansible.builtin.apt:
+    #     autoremove: true
