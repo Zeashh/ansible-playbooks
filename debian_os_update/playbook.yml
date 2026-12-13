@@ -19,13 +19,9 @@
 
     - name: Reboot if allowed and required
       ansible.builtin.reboot:
-      when: >-
-        "(proxmox_tags_parsed is defined
-          and 'auto-reboot' in proxmox_tags_parsed
-          and reboot_required_file.stat.exists is true)
-        or (auto_reboot is defined
-          and auto_reboot is true
-          and reboot_required_file.stat.exists is true)"
+      when:
+        - reboot_required_file.stat.exists
+        - "'auto-reboot' in (proxmox_tags_parsed | default([]))"
 
     - name: Run autoremove
       ansible.builtin.apt:
