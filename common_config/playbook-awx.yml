@@ -1,6 +1,6 @@
 ---
 - name: Set up common configuration on all Debian hosts
-  hosts: "{{ target_hosts }}"
+  hosts: "{{ target_hosts | default('all') }}"
   order: sorted
   become: true
   force_handlers: true
